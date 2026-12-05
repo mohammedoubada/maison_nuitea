@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}<div class="page"><div class="page-header"><h1>{{ title }}</h1></div>
+<div class="card" style="max-width:620px"><div class="card-body"><form method="post">{% csrf_token %}{{ form.as_p }}<div class="actions"><button class="btn btn-primary">Enregistrer la vente</button><a class="btn btn-outline-secondary" href="{% url 'sales_history' %}">Annuler</a></div></form></div></div></div>{% endblock %}

@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Paramètres{% endblock %}
+{% block content %}<div class="page"><div class="page-header"><h1>Paramètres</h1></div>
+<div class="card" style="max-width:560px"><div class="card-body"><h5>Modifier le mot de passe</h5><form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary">Enregistrer</button></form></div></div>
+</div>{% endblock %}

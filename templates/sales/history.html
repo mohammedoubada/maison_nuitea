@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Ventes{% endblock %}
+{% block content %}<div class="page">
+<div class="page-header"><h1>Ventes</h1><div class="actions"><a class="btn btn-primary" href="{% url 'sale_create' %}">Nouvelle vente</a></div></div>
+<form class="row g-2 mb-3" method="get"><div class="col-md-3"><input class="form-control" name="q" placeholder="Référence ou client"></div><div class="col-md-2"><input class="form-control" name="date_from" type="date"></div><div class="col-md-2"><input class="form-control" name="date_to" type="date"></div><div class="col-md-2"><input class="form-control" name="size" placeholder="Taille"></div><div class="col-md-2"><input class="form-control" name="color" placeholder="Couleur"></div><div class="col-md-1"><button class="btn btn-outline-secondary w-100">OK</button></div></form>
+<div class="actions mb-3"><a class="btn btn-sm btn-outline-secondary" href="{% url 'export_sales' %}">Exporter Excel</a></div>
+<div class="table-wrap"><table class="table"><thead><tr><th>Référence</th><th>Date</th><th>Client</th><th>Produits</th><th>Total</th><th>Statut</th></tr></thead><tbody>
+{% for sale in sales %}<tr><td><a href="{% url 'sale_detail' sale.pk %}">{{ sale.reference }}</a></td><td>{{ sale.sale_date|date:"d/m/Y" }}</td><td>{{ sale.customer_name|default:'—' }}</td><td>{% for item in sale.items.all %}{{ item.product_variant.product.name }} × {{ item.quantity }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</td><td>{{ sale.total_amount|floatformat:2 }} MAD</td><td>{% if sale.is_cancelled %}<span class="badge-stock">Annulée</span>{% else %}<span class="badge-ok">Complétée</span>{% endif %}</td></tr>{% empty %}<tr><td colspan="6" class="text-muted">Aucune vente.</td></tr>{% endfor %}
+</tbody></table></div></div>{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Tableau de bord{% endblock %}
+{% block content %}
+<div class="page">
+  <div class="page-header"><h1>Tableau de bord</h1><div class="actions"><a class="btn btn-outline-secondary" href="{% url 'stock_add' %}">Ajouter stock</a><a class="btn btn-primary" href="{% url 'sale_create' %}">Nouvelle vente</a></div></div>
+  <div class="kpi-grid mb-4">
+    <div class="stat-card"><small>Produits actifs</small><strong>{{ product_count }}</strong></div>
+    <div class="stat-card"><small>Stock disponible</small><strong>{{ total_stock }}</strong></div>
+    <div class="stat-card"><small>Unités vendues</small><strong>{{ sold_quantity }}</strong></div>
+    <div class="stat-card"><small>Chiffre d'affaires</small><strong>{{ revenue|floatformat:2 }} MAD</strong></div>
+    <div class="stat-card"><small>Bénéfice brut</small><strong>{{ profit|floatformat:2 }} MAD</strong></div>
+  </div>
+  <div class="row g-3 mb-4">
+    <div class="col-md-6"><div class="card"><div class="card-body"><small class="text-muted">Revenu aujourd'hui</small><h3>{{ today_revenue|floatformat:2 }} MAD</h3></div></div></div>
+    <div class="col-md-6"><div class="card"><div class="card-body"><small class="text-muted">Revenu ce mois</small><h3>{{ month_revenue|floatformat:2 }} MAD</h3></div></div></div>
+  </div>
+  <div class="row g-3">
+    <div class="col-12"><div class="card"><div class="card-body"><h5>Meilleures ventes</h5>
+      {% for item in top_products %}<div class="d-flex justify-content-between border-bottom py-2"><span>{{ item.product_variant__product__name }}</span><strong>{{ item.quantity }}</strong></div>{% empty %}<p class="text-muted mb-0">Aucune vente.</p>{% endfor %}
+    </div></div></div>
+  </div>
+  <div class="card mt-3"><div class="card-body"><h5>Ventes récentes</h5>
+    {% for sale in recent_sales %}<div class="d-flex justify-content-between border-bottom py-2"><div><strong>{{ sale.reference }}</strong><br><small class="text-muted">{{ sale.sale_date|date:"d/m/Y" }}</small></div><strong>{{ sale.total_amount|floatformat:2 }} MAD</strong></div>{% empty %}<p class="text-muted mb-0">Aucune vente.</p>{% endfor %}
+  </div></div>
+</div>
+{% endblock %}

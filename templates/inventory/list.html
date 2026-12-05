@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Stock{% endblock %}
+{% block content %}<div class="page">
+<div class="page-header"><h1>Stock</h1><div class="actions"><a class="btn btn-outline-secondary" href="{% url 'stock_remove' %}">Retirer</a><a class="btn btn-primary" href="{% url 'stock_add' %}">Ajouter</a></div></div>
+<div class="actions mb-3"><a class="btn btn-sm btn-outline-secondary" href="{% url 'movement_history' %}">Historique</a><a class="btn btn-sm btn-outline-secondary" href="{% url 'export_inventory' %}">Exporter Excel</a></div>
+<div class="table-wrap"><table class="table"><thead><tr><th>Produit</th><th>Couleur</th><th>Taille</th><th>Disponible</th><th>Vendues</th></tr></thead><tbody>
+{% for variant in variants %}<tr><td><strong>{{ variant.product.name }}</strong><br><small class="text-muted">{{ variant.sku }}</small></td><td>{{ variant.color }}</td><td>{{ variant.size }}</td><td><span class="badge-ok">{{ variant.stock_quantity }}</span></td><td>{{ variant.sold_quantity }}</td></tr>{% empty %}<tr><td colspan="5" class="text-muted">Aucune variante en stock.</td></tr>{% endfor %}
+</tbody></table></div></div>{% endblock %}

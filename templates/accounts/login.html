@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Connexion | Maison Nuitea{% endblock %}
+{% block content %}
+<div class="login-page">
+  <form class="login-card" method="post">
+    {% csrf_token %}
+    <h1 class="mb-4">Maison Nuitea</h1>
+    {% if form.errors %}<div class="alert alert-danger">Identifiants incorrects.</div>{% endif %}
+    <label class="form-label">Nom d'utilisateur</label>
+    <input class="form-control mb-3" name="username" autocomplete="username" required>
+    <label class="form-label">Mot de passe</label>
+    <input class="form-control mb-4" type="password" name="password" autocomplete="current-password" required>
+    <button class="btn btn-primary w-100" type="submit">Se connecter</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}Annuler {{ sale.reference }}{% endblock %}
+{% block content %}<div class="page"><div class="card" style="max-width:560px"><div class="card-body"><h4>Annuler cette vente ?</h4><p>Le stock des variantes vendues sera restauré et la vente sera marquée comme annulée.</p><form method="post">{% csrf_token %}<div class="actions"><button class="btn btn-danger">Confirmer l'annulation</button><a class="btn btn-outline-secondary" href="{% url 'sale_detail' sale.pk %}">Retour</a></div></form></div></div></div>{% endblock %}
